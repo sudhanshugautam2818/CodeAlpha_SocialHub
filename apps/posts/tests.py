@@ -2,6 +2,7 @@ from io import BytesIO
 from types import SimpleNamespace
 
 from django.core.exceptions import ValidationError
+from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError, transaction
 from django.test import TestCase
@@ -37,6 +38,7 @@ class PostFeatureTests(TestCase):
         self.assertRedirects(response, reverse("core:home"))
         created = Post.objects.get(caption="New post")
         self.assertEqual(created.images.count(), 2)
+        self.assertTrue(default_storage.exists(created.images.first().image.name))
         response = self.client.post(
             reverse("posts:create"),
             {"caption": "Bad upload", "images": SimpleUploadedFile("bad.txt", b"not an image", content_type="text/plain")},
