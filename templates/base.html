@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>{% block title %}SocialHub{% endblock %} · SocialHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'core:home' %}" aria-label="SocialHub home"><span class="brand-mark">S</span><span>social<span class="brand-accent">hub</span></span></a>
+    {% if request.user.is_authenticated %}
+      <form class="top-search" action="{% url 'core:search' %}" method="get"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Search people" aria-label="Search people" value="{{ request.GET.q }}"></form>
+      <nav class="nav-actions" aria-label="Main navigation">
+        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'core:home' %}"><span>⌂</span><b>Feed</b></a>
+        <a class="nav-link" href="{% url 'posts:create' %}"><span>＋</span><b>Create</b></a>
+        <a class="nav-link" href="{% url 'profiles:detail' request.user.username %}"><span>◉</span><b>Profile</b></a>
+        <div class="user-menu-wrap">
+          <button class="user-menu-toggle" type="button" aria-expanded="false" aria-controls="user-menu"><span class="avatar avatar-small">{{ request.user.username|first|upper }}</span><span class="menu-chevron">⌄</span></button>
+          <div class="user-menu" id="user-menu" hidden>
+            <a href="{% url 'profiles:detail' request.user.username %}">Your profile</a>
+            <a href="{% url 'profiles:edit' %}">Edit profile</a>
+            <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+          </div>
+        </div>
+      </nav>
+    {% else %}
+      <nav class="nav-actions"><a class="button button-quiet" href="{% url 'accounts:login' %}">Log in</a><a class="button button-dark" href="{% url 'accounts:register' %}">Join SocialHub</a></nav>
+    {% endif %}
+  </header>
+
+  {% if messages %}<div class="message-stack" aria-live="polite">{% for message in messages %}<div class="notice notice-{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><span>SocialHub</span><span>Made for sharing the moments that matter.</span></footer>
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Your feed{% endblock %}
+{% block content %}
+<div class="page-shell feed-layout">
+  <section class="feed-column">
+    <div class="section-heading"><div><span class="eyebrow">YOUR COMMUNITY</span><h1>Your feed<span class="heading-period">.</span></h1></div><a class="button button-dark" href="{% url 'posts:create' %}"><span>＋</span> New post</a></div>
+    {% if page_obj.object_list %}
+      <div class="post-list">{% for post in page_obj %}{% include "posts/_card.html" with post=post %}{% endfor %}</div>
+      {% include "components/pagination.html" with page_obj=page_obj %}
+    {% else %}
+      <div class="empty-state"><span class="empty-icon">✳</span><h2>Your feed is a fresh page.</h2><p>Follow a few people or share your first moment to get things moving.</p><div class="empty-actions"><a class="button button-dark" href="{% url 'posts:create' %}">Share a post</a><a class="button button-outline" href="{% url 'core:search' %}">Find people</a></div></div>
+    {% endif %}
+  </section>
+  <aside class="feed-sidebar"><div class="sidebar-profile"><a class="avatar avatar-large" href="{% url 'profiles:detail' request.user.username %}">{% if request.user.profile.photo %}<img src="{{ request.user.profile.photo.url }}" alt="">{% else %}{{ request.user.username|first|upper }}{% endif %}</a><div><a class="profile-handle" href="{% url 'profiles:detail' request.user.username %}">@{{ request.user.username }}</a><span class="muted">Make this space yours.</span></div><a class="subtle-link" href="{% url 'profiles:edit' %}">Edit</a></div><div class="sidebar-rule"></div><div class="sidebar-tip"><span class="tip-icon">✦</span><div><b>A little reminder</b><p>The best posts are the ones that feel like you.</p></div></div><div class="sidebar-links"><a href="{% url 'core:search' %}">Discover people <span>↗</span></a><a href="{% url 'profiles:detail' request.user.username %}">Your profile <span>↗</span></a></div><p class="sidebar-copy">A little more connected, every day.</p></aside>
+</div>
+{% endblock %}

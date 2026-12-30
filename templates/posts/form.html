@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="page-shell narrow-shell">
+  <div class="section-heading"><div><span class="eyebrow">SHARE SOMETHING GOOD</span><h1>{{ heading }}<span class="heading-period">.</span></h1></div><a class="subtle-link" href="{% url 'core:home' %}">← Back to feed</a></div>
+  <section class="form-card">
+    <form method="post" enctype="multipart/form-data" class="stack-form">
+      {% csrf_token %}
+      {% for field in form %}<div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}
+      <div class="form-actions"><button class="button button-dark" type="submit">{{ heading }}</button><a class="button button-quiet" href="{% url 'core:home' %}">Cancel</a></div>
+    </form>
+    {% if post and post.images.exists %}
+      <div class="form-row current-images"><span class="field-label">Current photos</span><div class="existing-images">
+        {% for image in post.images.all %}<div><img src="{{ image.image.url }}" alt="Current post image"><form method="post" action="{% url 'posts:image_delete' image.pk %}">{% csrf_token %}<button class="image-remove" type="submit">Remove</button></form></div>{% endfor %}
+      </div></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

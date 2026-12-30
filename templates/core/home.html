@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}A little more connected{% endblock %}
+{% block content %}
+<section class="hero-shell">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> Your people, in one place</span>
+    <h1>Good things happen<br>when we <em>show up.</em></h1>
+    <p class="hero-lede">A quieter corner of the internet for everyday stories, little wins, and the people you care about.</p>
+    <div class="hero-actions"><a class="button button-dark button-large" href="{% url 'accounts:register' %}">Create your account <span>↗</span></a><a class="button button-quiet button-large" href="{% url 'accounts:login' %}">I already have one</a></div>
+    <div class="hero-note"><div class="mini-avatars"><span>A</span><span>M</span><span>J</span></div><span>A good place to keep up.</span></div>
+  </div>
+  <div class="hero-art" aria-label="A preview of a SocialHub post">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-sun"></div>
+    <div class="art-card art-card-back"><div class="art-back-land"></div><span class="art-caption">slow mornings<br>and soft light</span></div>
+    <div class="art-card art-card-front"><div class="art-photo"><div class="art-window"></div><div class="art-vase">✿</div><div class="art-table"></div></div><div class="art-profile"><span class="avatar avatar-art">L</span><span><b>lena.makes</b><small>Sunday at home</small></span><span class="art-more">···</span></div><div class="art-interactions"><span>♡　♧　↗</span><span>♡ 28</span></div></div>
+    <div class="float-note"><span class="float-icon">✦</span><span><b>Keep the good stuff close</b><small>Follow the people who make your day.</small></span></div>
+    <span class="hero-stamp">A PLACE<br>TO BE YOU</span>
+  </div>
+</section>
+<section class="landing-bottom"><span>Share a moment</span><span>Find your people</span><span>Stay in the loop</span><span class="landing-spark">✳</span></section>
+{% endblock %}
