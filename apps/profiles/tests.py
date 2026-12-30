@@ -6,6 +6,7 @@ from django.urls import reverse
 from PIL import Image
 
 from apps.accounts.models import User
+from apps.testing import IsolatedMediaTestMixin
 
 from .models import Profile
 
@@ -16,7 +17,7 @@ def png_upload(name="portrait.png", color="green"):
     return SimpleUploadedFile(name, output.getvalue(), content_type="image/png")
 
 
-class ProfileTests(TestCase):
+class ProfileTests(IsolatedMediaTestMixin, TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username="mira", email="mira@example.com", password="A-long-passphrase-294!")
 

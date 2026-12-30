@@ -12,6 +12,7 @@ from PIL import Image
 
 from apps.accounts.models import User
 from apps.relationships.models import Follow
+from apps.testing import IsolatedMediaTestMixin
 
 from .forms import PostForm
 from .models import Comment, Like, Post, PostImage, validate_post_image_size
@@ -23,7 +24,7 @@ def png_upload(name="post.png", color="orange"):
     return SimpleUploadedFile(name, output.getvalue(), content_type="image/png")
 
 
-class PostFeatureTests(TestCase):
+class PostFeatureTests(IsolatedMediaTestMixin, TestCase):
     def setUp(self):
         self.owner = User.objects.create_user(username="mira", email="mira@example.com", password="A-long-passphrase-294!")
         self.other = User.objects.create_user(username="kai", email="kai@example.com", password="A-long-passphrase-294!")
